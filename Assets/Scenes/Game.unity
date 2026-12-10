@@ -2060,7 +2060,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c9e7c0b95214354388847d72f1d86fe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Snowball
-  ballName: Kartopu
+  ballName: Snowball
   speed: 5
   maxSnow: 100
   meltPerSecond: 3

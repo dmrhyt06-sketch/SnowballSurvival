@@ -7,7 +7,7 @@ using UnityEngine.SceneManagement;
 public class Snowball : MonoBehaviour
 {
     // Inspector'dan ayarlanan degerler
-    [SerializeField] private string ballName = "Kartopu";
+    [SerializeField] private string ballName = "Snowball";
     [SerializeField] private float speed = 5f;
     [SerializeField] private float maxSnow = 100f;
     [SerializeField] private float meltPerSecond = 3f;

@@ -1,4 +1,4 @@
-# Kartopu (Snowball) – Unity 3D
+# Snowball Survival – Unity 3D
 
 Oyuncu bir kartopunu WASD / ok tuşlarıyla kontrol eder. Kartopu zamanla erir, ateşe değince çok kar kaybeder, kar tanelerini toplayınca büyür. **Yenilikçi fikir:** topun boyutu = canı; kar azaldıkça top küçülür ama hızlanır (risk/ödül). Amaç olabildiğince uzun süre erimeden dayanmak.
 
