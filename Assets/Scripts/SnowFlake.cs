@@ -1,27 +1,24 @@
 using UnityEngine;
 
-// INCREASES: Kar tanesi. Kartopu toplayinca kari artar.
-public class SnowFlake : MonoBehaviour
+// CHILD CLASS: Kar tanesi. Interactable'dan miras alir.
+// Kartopu toplayinca kari artar. (amount = eklenen kar)
+public class SnowFlake : Interactable
 {
-    [SerializeField] private float amount = 20f;
-
     void Update()
     {
         // Kendi etrafinda doner, dikkat ceksin
         transform.Rotate(0, 90 * Time.deltaTime, 0);
     }
 
-    private void OnTriggerEnter(Collider other)
+    // OVERRIDE: atanin Apply'ini degistirir
+    protected override void Apply(Snowball ball)
     {
-        Snowball ball = other.GetComponent<Snowball>();
-        if (ball != null)
-        {
-            ball.Snow += amount; // guard: MaxSnow'u gecemez
+        base.Apply(ball);      // once atanin isi (Console'a yaz)
+        ball.Snow += amount;   // guard: MaxSnow'u gecemez
 
-            // Yok olmak yerine haritada rastgele yere isinlanir
-            float x = Random.Range(-9f, 9f);
-            float z = Random.Range(-9f, 9f);
-            transform.position = new Vector3(x, 0.5f, z);
-        }
+        // Yok olmak yerine haritada rastgele yere isinlanir
+        float x = Random.Range(-9f, 9f);
+        float z = Random.Range(-9f, 9f);
+        transform.position = new Vector3(x, 0.5f, z);
     }
 }

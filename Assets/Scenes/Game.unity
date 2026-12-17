@@ -500,7 +500,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0400fd61d8354b84f9a679d1be6affd2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FireTrap
-  damage: 25
+  amount: 25
   moveDistance: 3
   moveSpeed: 2
 --- !u!23 &325440974
@@ -1071,7 +1071,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0400fd61d8354b84f9a679d1be6affd2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FireTrap
-  damage: 25
+  amount: 25
   moveDistance: 3
   moveSpeed: 2
 --- !u!23 &960824265
@@ -1675,7 +1675,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0400fd61d8354b84f9a679d1be6affd2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FireTrap
-  damage: 25
+  amount: 25
   moveDistance: 3
   moveSpeed: 2
 --- !u!23 &1689136841
@@ -1803,7 +1803,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0400fd61d8354b84f9a679d1be6affd2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FireTrap
-  damage: 25
+  amount: 25
   moveDistance: 3
   moveSpeed: 2
 --- !u!23 &1858408235
@@ -1931,7 +1931,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0400fd61d8354b84f9a679d1be6affd2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FireTrap
-  damage: 25
+  amount: 25
   moveDistance: 3
   moveSpeed: 2
 --- !u!23 &2064178843

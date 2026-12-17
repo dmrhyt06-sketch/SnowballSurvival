@@ -1,9 +1,9 @@
 using UnityEngine;
 
-// DECREASES: Ates tuzagi. Kartopu degince kari azalir.
-public class FireTrap : MonoBehaviour
+// CHILD CLASS: Ates tuzagi. Interactable'dan miras alir.
+// Kartopu degince kari azalir. (amount = hasar)
+public class FireTrap : Interactable
 {
-    [SerializeField] private float damage = 25f;
     [SerializeField] private float moveDistance = 3f;
     [SerializeField] private float moveSpeed = 2f;
 
@@ -21,12 +21,10 @@ public class FireTrap : MonoBehaviour
         transform.position = startPosition + new Vector3(x, 0, 0);
     }
 
-    private void OnTriggerEnter(Collider other)
+    // OVERRIDE: atanin Apply'ini degistirir
+    protected override void Apply(Snowball ball)
     {
-        Snowball ball = other.GetComponent<Snowball>();
-        if (ball != null)
-        {
-            ball.Snow -= damage; // property'nin setter'i calisir (guard)
-        }
+        base.Apply(ball);      // once atanin isi (Console'a yaz)
+        ball.Snow -= amount;   // sonra kendi isi: kari azalt
     }
 }
