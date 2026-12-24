@@ -11,10 +11,13 @@ public class Snowball : MonoBehaviour
     [SerializeField] private float speed = 5f;
     [SerializeField] private float maxSnow = 100f;
     [SerializeField] private float meltPerSecond = 3f;
+    [SerializeField] private float boostMultiplier = 1.5f;
+    [SerializeField] private float maxBoostTime = 10f;
 
     private BallStats stats;   // data class nesnesi
     private Rigidbody rb;
     private float snow;        // korunan deger (protected value)
+    private float boostTime;   // 2. korunan deger: kalan hiz bonusu (saniye)
     private float survivedTime;
 
     // PROTECTED VALUE: Setter'da koruma (guard) var.
@@ -36,6 +39,25 @@ public class Snowball : MonoBehaviour
         }
     }
 
+    // 2. GUARD'LI PROPERTY: hiz bonusu 0 ile maxBoostTime arasinda kalir.
+    // IceCrystal artirir, Update her saniye azaltir.
+    public float BoostTime
+    {
+        get { return boostTime; }
+        set
+        {
+            if (value < 0)
+            {
+                value = 0;
+            }
+            if (value > maxBoostTime)
+            {
+                value = maxBoostTime;
+            }
+            boostTime = value;
+        }
+    }
+
     // CALCULATED PROPERTY (sadece get): hesaplanan degerler
     public bool IsAlive
     {
@@ -54,6 +76,7 @@ public class Snowball : MonoBehaviour
         stats = new BallStats(ballName, speed, maxSnow);
         rb = GetComponent<Rigidbody>();
         Snow = stats.MaxSnow;
+        BoostTime = 0;
         survivedTime = 0;
     }
 
@@ -81,6 +104,13 @@ public class Snowball : MonoBehaviour
         // Yenilikci fikir 2: kucuk top daha hizli (1x ile 2x arasi)
         float currentSpeed = stats.Speed * (2f - SnowPercent);
 
+        // Buz kristali bonusu: sure bitene kadar daha hizli
+        if (BoostTime > 0)
+        {
+            BoostTime -= Time.deltaTime;   // guard: 0'in altina inmez
+            currentSpeed = currentSpeed * boostMultiplier;
+        }
+
         // Klavye ile hareket (WASD / ok tuslari)
         float h = Input.GetAxis("Horizontal");
         float v = Input.GetAxis("Vertical");
@@ -93,6 +123,11 @@ public class Snowball : MonoBehaviour
         GUI.skin.label.fontSize = 24;
         GUI.Label(new Rect(20, 20, 600, 40), stats.Name + "  Kar: " + (int)Snow + " / " + stats.MaxSnow);
         GUI.Label(new Rect(20, 60, 600, 40), "Sure: " + (int)survivedTime + " sn");
+
+        if (BoostTime > 0)
+        {
+            GUI.Label(new Rect(20, 150, 600, 40), "HIZ BONUSU: " + BoostTime.ToString("0.0") + " sn");
+        }
 
         if (!IsAlive)
         {
