@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// CHILD CLASS: Ates tuzagi. Interactable'dan miras alir.
+// CHILD CLASS 1: Ates tuzagi. Interactable'dan miras alir.
 // Kartopu degince kari azalir. (amount = hasar)
 public class FireTrap : Interactable
 {
@@ -14,17 +14,16 @@ public class FireTrap : Interactable
         startPosition = transform.position;
     }
 
-    void Update()
+    // OVERRIDE (virtual): donmek yerine saga sola gidip gelir
+    public override void Animate()
     {
-        // Ates saga sola gidip gelir (dusman gibi)
         float x = Mathf.Sin(Time.time * moveSpeed) * moveDistance;
         transform.position = startPosition + new Vector3(x, 0, 0);
     }
 
-    // OVERRIDE: atanin Apply'ini degistirir
+    // OVERRIDE (abstract): kari azalt
     protected override void Apply(Snowball ball)
     {
-        base.Apply(ball);      // once atanin isi (Console'a yaz)
-        ball.Snow -= amount;   // sonra kendi isi: kari azalt
+        ball.Snow -= amount;
     }
 }
